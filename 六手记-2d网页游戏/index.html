@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>六手记 - 序章</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="stage">
+
+        <!-- 黑屏与标题层 -->
+        <div id="intro-layer">
+            <div id="candle-glow"></div>
+            <div id="dialogue-box-intro">
+                <p id="intro-text"></p>
+            </div>
+            <img id="title-img" src="assets/images/title.png" alt="六手记" style="display:none;">
+        </div>
+
+        <!-- 游戏主场景层（工作室） -->
+        <div id="game-layer" style="display:none; opacity:0;">
+            <div id="scene-container">
+                <img id="bg" src="assets/images/studio-bg.png" class="scene-img">
+                <div id="red-light-glow"></div>
+                <div id="noise-layer"></div>
+                <div id="hotspot-statue" class="hotspot" title="查看佛尊"></div>
+                <div id="hotspot-right-cabinet" class="hotspot" title="查看右边柜子"></div>
+                <div id="hotspot-wall" class="hotspot" title="查看墙面"></div>
+            </div>
+
+            <div id="closeup-layer" style="display:none; opacity:0;">
+                <img id="closeup-bg" src="assets/images/studio-table.png" class="scene-img">
+                <div id="statue-hint-glow" style="display:none;"></div>
+                <div id="btn-return" class="red-return-btn" title="返回">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                </div>
+                <div id="hotspot-note" class="hotspot" title="查看纸条"></div>
+                <div id="hotspot-cards" class="hotspot" title="查看" style="display:none;"></div>
+            </div>
+
+            <div id="note-modal" class="fullscreen-modal" style="display:none; opacity:0;">
+                <img id="note-img" src="assets/images/note.png">
+            </div>
+            <div id="card-modal" class="fullscreen-modal" style="display:none; opacity:0;">
+                <img id="card-img" src="assets/images/card.png">
+            </div>
+            <div id="statue3-modal" class="fullscreen-modal" style="display:none; opacity:0; background: #000;">
+                <div id="eye-glow"></div>
+                <img id="statue3-img" src="assets/images/statue3.png">
+            </div>
+
+            <div id="hotspot-to-chapter1" class="right-enter-btn" style="display:none;" title="进入新场景">
+                <div class="arrow-line"></div>
+                <div class="arrow-head"></div>
+            </div>
+        </div>
+        
+        <!-- 第一章场景层 -->
+        <div id="scene1-layer" style="display:none; opacity:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 60; transition: opacity 1s ease-in-out;">
+            <img id="scene1-bg" src="assets/scene1/workplace.png" class="scene-img" style="width:100%; height:100%; object-fit:cover; position: absolute;">
+            
+            <div id="c1-hotspot-calendar" class="hotspot" title="挂历"></div>
+            <div id="c1-hotspot-paper" class="hotspot" title="白纸" style="display:none;"></div>
+            <div id="c1-hotspot-knife" class="hotspot" title="小刀"></div>
+
+            <div id="c1-closeup-layer" style="display:none; opacity:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 80; transition: opacity 0.5s ease;">
+                <img id="c1-img-calendar" src="assets/scene1/calender.png" class="scene-img" style="display:none; width:100%; height:100%; object-fit:contain;">
+                
+                <div id="c1-paper-box" style="display:none; width:100%; height:100%; position:relative;">
+                    <img src="assets/images/statue.png" class="scene-img" style="width:100%; height:100%; object-fit:contain;">
+                    <div id="c1-wrist-glow" style="position:absolute; left: 59%; top: 35%; width: 100px; height: 100px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,0,0,0.8) 0%, rgba(255,0,0,0) 70%); opacity:0; transition: opacity 1s ease; pointer-events:none; z-index: 2;"></div>
+                    <div id="c1-black-lines" style="position:absolute; left: 59%; top: 35%; width: 100px; height: 100px; transform: translate(-50%, -50%); opacity:0; transition: opacity 1.5s ease-in-out; pointer-events:none; z-index: 3;">
+                        <svg viewBox="0 0 100 100" style="width:100%; height:100%;">
+                            <path class="c1-line c1-line1" d="M10,30 Q50,50 20,80" fill="none" stroke="#000" stroke-width="3"/>
+                            <path class="c1-line c1-line2" d="M40,10 Q60,60 30,90" fill="none" stroke="#000" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <div id="c1-mag-hotspot" style="position:absolute; left: 59%; top: 35%; width: 120px; height: 120px; transform: translate(-50%, -50%); display:none; z-index: 4; cursor: crosshair;"></div>
+                </div>
+
+                <div id="c1-draw-line-layer" style="display:none; width:100%; height:100%; position:relative; background:#000; z-index: 5;">
+                    <img src="assets/images/statue.png" class="scene-img" style="width:100%; height:100%; object-fit:contain;">
+                    <svg id="c1-svg-layer" width="100%" height="100%" style="position:absolute; top:0; left:0;">
+                        <path id="guide-path" d="M 950,450 Q 1050,550 1160,350" fill="none" stroke="rgba(255, 215, 0, 0.3)" stroke-width="6" stroke-dasharray="10,10"/>
+                        <path id="user-drawn-path" d="" fill="none" stroke="#ffd700" stroke-width="6" style="filter: drop-shadow(0 0 8px #ffd700);"/>
+                    </svg>
+                    <div id="draw-hit-area" style="position:absolute; top:0; left:0; width:100%; height:100%; cursor: crosshair; z-index: 10;"></div>
+                </div>
+
+                <img id="c1-img-knife" src="assets/scene1/hilt.png" class="scene-img" style="display:none; width:100%; height:100%; object-fit:contain;">
+                <div id="c1-btn-return" class="red-return-btn" style="display:none; top: 60px; left: 60px; z-index: 90;">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                </div>
+            </div>
+
+            <div id="btn-return-to-studio" class="left-enter-btn" title="返回工作室">
+                <div class="arrow-line"></div>
+                <div class="arrow-head"></div>
+            </div>
+        </div>
+
+        <!-- 第一章忆境层 -->
+        <div id="memory-layer">
+            <div id="memory-face-container">
+                <img id="memory-face-img" src="assets/scene1/statue-face.png" alt="佛像的脸">
+            </div>
+            <div id="memory-scene">
+                <img id="memory-bg" src="assets/scene1/memory.png" alt="忆境">
+                <div id="memory-noise-overlay"></div>
+                <div id="memory-interact-container"></div>
+            </div>
+            <div id="memory-blink-mask">
+                <div class="blink-top"></div>
+                <div class="blink-bottom"></div>
+            </div>
+        </div>
+
+        <!-- 第一章到第二章的过渡演出层 -->
+        <div id="ch1-to-ch2-transition" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:#000; z-index: 887; justify-content: center; align-items: center; flex-direction: column; pointer-events: none;">
+            <img id="trans-statue3" src="assets/images/statue3.png" style="position:absolute; max-width: 60%; max-height: 80%; object-fit: contain; opacity:0; transition: opacity 2s;">
+            <img id="trans-hand" src="assets/scene1/statuehand.png" style="position:absolute; max-width: 60%; max-height: 80%; object-fit: contain; opacity:0; transition: opacity 0.5s; z-index: 2;">
+            <div id="trans-flash" style="position:absolute; top:0; left:0; width:100%; height:100%; background: radial-gradient(circle, #fff 0%, transparent 60%); opacity:0; pointer-events: none; z-index: 3;"></div>
+        </div>
+
+        <!-- 第二章专属层 -->
+        <div id="chapter2-layer" style="display:none; opacity:0; position:absolute; top:0; left:0; width:100%; height:100%; background:#000; z-index:61; transition: opacity 2s ease-in-out;">
+            <img id="ch2-bg" src="assets/scene2/wp2.png" class="scene-img" style="width:100%; height:100%; object-fit:cover; position:absolute;">
+            
+            <div id="ch2-hotspot-drawer" class="hotspot" title="抽屉"></div>
+            <div id="ch2-hotspot-radio" class="hotspot" title="收音机"></div>
+            <div id="ch2-hotspot-bell" class="hotspot" title="风铃"></div>
+        </div>
+
+        <!-- 第二章：磁带特写 -->
+        <div id="ch2-tape-modal" class="fullscreen-modal" style="display:none; opacity:0; z-index: 1000;">
+            <img id="ch2-tape-img" src="assets/scene2/audiotape.png">
+        </div>
+
+        <!-- 第二章：收音机特写 -->
+        <div id="ch2-radio-closeup" style="display:none; opacity:0; position:absolute; top:0; left:0; width:100%; height:100%; background:#000; z-index: 82; transition: opacity 0.5s ease;">
+            <img src="assets/scene2/audio.png" class="scene-img" style="width:100%; height:100%; object-fit:contain;">
+            <div id="ch2-radio-hotspot" class="hotspot" style="left: 35%; top: 40%; width: 30%; height: 35%;"></div>
+            <div id="ch2-btn-return-radio" class="red-return-btn" style="display:block; top: 60px; left: 60px; z-index: 90;">
+                <div class="arrow-line"></div>
+                <div class="arrow-head"></div>
+            </div>
+        </div>
+
+        <!-- 第二章：便签特写 -->
+        <div id="ch2-note-modal" class="fullscreen-modal" style="display:none; opacity:0; z-index: 1000;">
+            <div class="ch2-note-paper">
+                <p>E4 - G4 - E4 - D4 - C4</p>
+            </div>
+        </div>
+
+        <!-- 第二章忆境解谜专属层 -->
+        <div id="ch2-bell-tooltip"></div>
+
+        <div id="ch2-memory-layer" style="display:none; opacity:0; position:absolute; top:0; left:0; width:100%; height:100%; background:#000; z-index: 886; overflow:hidden;">
+            <img id="ch2-mem-bg-normal" src="assets/scene2/bmn.png" class="scene-img" style="width:100%; height:100%; object-fit:cover; position:absolute;">
+            <img id="ch2-mem-bg-horror" src="assets/scene2/bmn.png" class="scene-img" style="width:100%; height:100%; object-fit:cover; position:absolute; opacity:0; transition: opacity 0.2s;">
+            <img id="ch2-mem-shadow" src="assets/scene1/statueshadow.png" style="position:absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); height: 60%; opacity: 0; filter: brightness(0); transition: opacity 0.5s; pointer-events: none; z-index: 2;">
+            
+            <div id="ch2-bells-container" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index: 5;"></div>
+            <div id="ch2-mem-error-flash"></div>
+            
+            <div id="ch2-death-overlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:#000; z-index: 9999; flex-direction: column; justify-content: center; align-items: center;">
+                <h1 style="color:#A62B1F; font-size: 60px; font-family:'KaiTi', serif; letter-spacing: 10px; opacity:0; transition: opacity 1s; text-shadow: 0 0 20px rgba(166, 43, 31, 0.8);">你被发现了</h1>
+            </div>
+
+            <div id="ch2-dawn-glow" style="position:absolute; top:0; left:0; width:100%; height:100%; background: radial-gradient(circle at center 45%, rgba(255,255,255,0.9) 0%, rgba(255,240,200,0.5) 30%, transparent 70%); opacity:0; pointer-events:none; z-index: 8; transition: opacity 2s;"></div>
+        </div>
+
+        <div id="ch2-draw-layer" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:#000; z-index: 887;">
+            <img src="assets/images/statue.png" class="scene-img" style="width:100%; height:100%; object-fit:contain; opacity: 0.5;">
+            <svg id="ch2-svg-layer" width="100%" height="100%" style="position:absolute; top:0; left:0;">
+                <path id="ch2-guide-path" d="M 1030,450 Q 930,550 820,350" fill="none" stroke="rgba(255, 215, 0, 0.3)" stroke-width="6" stroke-dasharray="10,10"/>
+                <path id="ch2-user-drawn-path" d="" fill="none" stroke="#ffd700" stroke-width="6" style="filter: drop-shadow(0 0 8px #ffd700);"/>
+            </svg>
+            <div id="ch2-draw-hit-area" style="position:absolute; top:0; left:0; width:100%; height:100%; cursor: crosshair; z-index: 10;"></div>
+        </div>
+
+        <div id="ch2-ultra-ending" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:#000; z-index: 888; justify-content: center; align-items: center; flex-direction: column; pointer-events: none;">
+            <img id="ch2-end-hand1" src="assets/scene1/statuehand.png" style="position:absolute; max-width: 60%; max-height: 80%; object-fit: contain; opacity:0; transition: opacity 2s;">
+            <img id="ch2-end-hand2" src="assets/statuehand2.png" style="position:absolute; max-width: 60%; max-height: 80%; object-fit: contain; opacity:0; transition: opacity 0.5s; z-index: 2;">
+            <div id="ch2-end-flash" style="position:absolute; top:0; left:0; width:100%; height:100%; background: radial-gradient(circle, #fff 0%, transparent 60%); opacity:0; pointer-events: none; z-index: 3;"></div>
+        </div>
+
+        <div id="ch2-white-flash" style="position:absolute; top:0; left:0; width:100%; height:100%; background:#fff; z-index: 99999; opacity:0; pointer-events:none;"></div>
+
+        <!-- 对白框 -->
+        <div id="dialogue-box" style="display:none;">
+            <span id="speaker"></span>
+            <p id="dialogue-text"></p>
+        </div>
+
+        <!-- 底部工具栏 -->
+        <div id="toolbar-container" style="display:none;">
+            <div id="toolbar-left-btn" class="page-btn" style="display:none;">&#10094;</div>
+            <div id="toolbar-window">
+                <div id="toolbar-track">
+                    <div class="tool-btn active" data-tool="hand">✋ 手</div>
+                    <div class="tool-btn" data-tool="magnifier">🔍 放大镜</div>
+                    <div class="tool-btn" data-tool="sword" data-tooltip="法器：剑"><img src="assets/images/sword.png" alt="剑"></div>
+                    <div class="tool-btn" data-tool="bell" data-tooltip="法器：铃"><img src="assets/images/bell.png" alt="铃"></div>
+                    <div class="tool-btn" data-tool="lotus" data-tooltip="法器：莲花"><img src="assets/images/lotus.png" alt="莲花"></div>
+                    <div class="tool-btn" id="tool-card" data-tool="card" data-tooltip="6张卡牌" style="display:none;"><img src="assets/images/card.png" alt="卡牌"></div>
+                </div>
+            </div>
+            <div id="toolbar-right-btn" class="page-btn" style="display:none;">&#10095;</div>
+        </div>
+
+        <div id="card-animation-layer"></div>
+        <div id="custom-tooltip"></div>
+
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

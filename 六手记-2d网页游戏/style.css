@@ -1,0 +1,541 @@
+* {
+    margin: 0; padding: 0; box-sizing: border-box; user-select: none;
+}
+
+html, body {
+    width: 100%; height: 100%; background: #000; overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", serif; color: #fff;
+}
+
+#stage {
+    width: 1980px; height: 1020px;
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    transform-origin: center center;
+    background: #000; overflow: hidden;
+}
+
+#intro-layer, #game-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+
+/* ==================== 开场层 ==================== */
+#intro-layer { background-color: #000; }
+#candle-glow {
+    width: 360px; height: 360px;
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 210, 130, 0.95) 0%, rgba(255, 170, 70, 0.55) 25%, rgba(255, 120, 30, 0.20) 50%, rgba(43, 35, 32, 0) 72%);
+    opacity: 0; transition: opacity 2s ease-out; pointer-events: none;
+}
+#candle-glow::after {
+    content: ""; position: absolute; inset: 20%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 245, 210, 0.95) 0%, rgba(255, 200, 100, 0.40) 45%, rgba(255, 180, 80, 0) 75%);
+    animation: candleFlicker 1.6s ease-in-out infinite alternate;
+}
+@keyframes candleFlicker {
+    0% { transform: scale(0.90); opacity: 0.60; }
+    100% { transform: scale(1.08); opacity: 1.00; }
+}
+#dialogue-box-intro {
+    position: absolute; top: 68%; width: 100%; text-align: center; transition: opacity 1s;
+}
+#intro-text {
+    color: #A62B1F; font-size: 28px; line-height: 2; letter-spacing: 4px;
+    text-shadow: 0 0 10px rgba(166, 43, 31, 0.4); min-height: 60px;
+}
+#title-img {
+    width: 700px; max-width: 60%; position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) scale(0.8); opacity: 0; display: none;
+    transition: opacity 2s ease-out, transform 2s ease-out, filter 2s ease-out;
+    filter: drop-shadow(0 0 15px rgba(166, 43, 31, 0.6));
+}
+
+/* ==================== 游戏主场景 ==================== */
+#game-layer { background-color: #000; transition: opacity 2s ease-in-out; }
+#scene-container { width: 100%; height: 100%; position: relative; overflow: hidden; }
+.scene-img { position: absolute; pointer-events: none; }
+#bg, #closeup-bg { width: 100%; height: 100%; object-fit: cover; }
+
+#red-light-glow {
+    position: absolute; left: 50%; top: 0; width: 800px; height: 600px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at top, rgba(255, 0, 0, 0.25) 0%, rgba(255, 0, 0, 0) 65%);
+    pointer-events: none; animation: redLightPulse 3s ease-in-out infinite alternate;
+}
+@keyframes redLightPulse {
+    0% { opacity: 0.6; transform: translateX(-50%) scale(0.95); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+}
+
+#noise-layer {
+    position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    pointer-events: none; opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    animation: grain 1s steps(6) infinite; z-index: 4;
+}
+@keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    16% { transform: translate(-5%, 10%); }
+    33% { transform: translate(5%, -15%); }
+    50% { transform: translate(-10%, 5%); }
+    66% { transform: translate(15%, -5%); }
+    83% { transform: translate(-5%, -10%); }
+}
+
+.hotspot {
+    position: absolute; cursor: pointer; border: 1px solid transparent;
+    transition: background 0.1s, box-shadow 0.1s, border 0.1s; z-index: 5;
+}
+.hotspot:hover {
+    background: rgba(166, 43, 31, 0.15);
+    box-shadow: 0 0 25px rgba(166, 43, 31, 0.5) inset;
+    border: 1px solid rgba(166, 43, 31, 0.8);
+}
+
+#hotspot-statue { left: 45%; top: 45%; width: 10%; height: 35%; }
+#hotspot-right-cabinet { left: 80%; top: 45%; width: 18%; height: 40%; }
+#hotspot-wall { left: 20%; top: 20%; width: 15%; height: 40%; }
+
+/* ==================== 通用红色返回键 ==================== */
+.red-return-btn {
+    position: absolute; width: 60px; height: 60px; cursor: pointer; border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7); border: 2px solid #A62B1F;
+    box-shadow: 0 0 15px rgba(166, 43, 31, 0.6); transition: all 0.2s; z-index: 90;
+}
+.red-return-btn:hover { background: rgba(166, 43, 31, 0.3); transform: scale(1.1); }
+.red-return-btn .arrow-line {
+    position: absolute; top: 50%; left: 25%; width: 50%; height: 4px;
+    background: #A62B1F; transform: translateY(-50%);
+}
+.red-return-btn .arrow-head {
+    position: absolute; top: 50%; left: 25%; width: 20px; height: 20px;
+    border-top: 4px solid #A62B1F; border-left: 4px solid #A62B1F;
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+/* ==================== 特写层 ==================== */
+#closeup-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; z-index: 50; transition: opacity 0.5s ease-in-out;
+}
+#btn-return { top: 60px; left: 60px; }
+#hotspot-note { left: 65%; top: 60%; width: 25%; height: 35%; border-radius: 10px; }
+#hotspot-cards { left: 35%; top: 45%; width: 30%; height: 35%; border-radius: 10px; }
+
+#statue-hint-glow {
+    position: absolute;
+    left: 50%; top: 45%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.4) 0%, rgba(255, 0, 0, 0) 65%);
+    pointer-events: none;
+    z-index: 55;
+    animation: hintPulse 2s ease-in-out infinite alternate;
+}
+@keyframes hintPulse {
+    0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.9); }
+    100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* ==================== 全屏弹窗（通用） ==================== */
+.fullscreen-modal {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9); display: flex; justify-content: center; align-items: center;
+    z-index: 100; transition: opacity 0.5s ease; cursor: pointer;
+}
+.fullscreen-modal img {
+    max-width: 85%; max-height: 85%;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 15px rgba(166, 43, 31, 0.3);
+    border-radius: 4px; object-fit: contain;
+}
+
+#statue3-modal { background: #000; flex-direction: column; cursor: default; }
+#statue3-img { max-width: 90%; max-height: 90%; box-shadow: none; }
+#eye-glow {
+    position: absolute; top: 35%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px; height: 60px;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.9) 0%, rgba(255, 0, 0, 0) 70%);
+    opacity: 0; pointer-events: none; z-index: 105;
+}
+#eye-glow.flash { animation: eyeFlash 0.8s ease-out; }
+@keyframes eyeFlash {
+    0% { opacity: 1; filter: blur(0px) scale(1); }
+    50% { opacity: 1; filter: blur(4px) scale(1.2); }
+    100% { opacity: 0; filter: blur(10px) scale(1.5); }
+}
+
+.shake-hard { animation: shakeHard 0.5s; }
+@keyframes shakeHard {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-10px, -5px) rotate(-1deg); }
+    20% { transform: translate(10px, 5px) rotate(1deg); }
+    30% { transform: translate(-15px, 0px) rotate(0deg); }
+    40% { transform: translate(15px, 5px) rotate(1deg); }
+    50% { transform: translate(-10px, -5px) rotate(-1deg); }
+    60% { transform: translate(10px, 5px) rotate(1deg); }
+    70% { transform: translate(-5px, 0px) rotate(0deg); }
+    80% { transform: translate(5px, 0px) rotate(0deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+#card-animation-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 200;
+}
+.flying-card {
+    position: absolute; width: 120px; height: 120px; object-fit: contain;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.8s ease-in;
+    filter: drop-shadow(0 0 20px rgba(166, 43, 31, 0.9));
+}
+
+/* ==================== 工具栏 ==================== */
+#toolbar {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 100px;
+    background: rgba(20, 15, 15, 0.95); border-top: 4px solid #000;
+    display: flex; justify-content: center; align-items: center; gap: 28px; z-index: 10;
+}
+.tool-btn {
+    width: 72px; height: 72px; border: 3px solid #000; border-radius: 8px;
+    background: #3a302d; display: flex; justify-content: center; align-items: center;
+    cursor: pointer; font-size: 16px; color: #fff; transition: all 0.2s; position: relative;
+}
+.tool-btn img { width: 46px; height: 46px; pointer-events: none; }
+.tool-btn:hover:not(.locked) { border-color: #6b4a42; background: #4a3a35; }
+.tool-btn.active { border-color: #A62B1F; background: #552a22; box-shadow: 0 0 12px rgba(166, 43, 31, 0.6); }
+
+/* ==================== 对白框 ==================== */
+#dialogue-box {
+    position: absolute; bottom: 130px; left: 10%; width: 80%;
+    background: rgba(0, 0, 0, 0.95); border: 3px solid #000;
+    padding: 24px; border-radius: 10px; font-size: 22px; line-height: 1.6;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8); 
+    z-index: 99999;
+}
+#speaker { color: #A62B1F; font-weight: bold; margin-right: 12px; }
+
+/* ==================== 悬浮提示框 (通用) ==================== */
+#custom-tooltip {
+    position: absolute; background: rgba(15, 10, 10, 0.95); border: 2px solid #A62B1F;
+    color: #fff; padding: 8px 18px; border-radius: 6px; font-size: 18px; font-weight: bold;
+    letter-spacing: 1px; pointer-events: none; opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; white-space: nowrap;
+    box-shadow: 0 0 15px rgba(166, 43, 31, 0.5);
+    transform: translate(-50%, -100%) translateY(-15px);
+}
+#custom-tooltip::after {
+    content: ""; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%) rotate(45deg);
+    width: 10px; height: 10px; background: #A62B1F;
+}
+
+/* ============================================================
+   新增：底部工具栏翻页系统
+   ============================================================ */
+#toolbar-container {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 100px;
+    background: rgba(20, 15, 15, 0.95); border-top: 4px solid #000;
+    display: flex; justify-content: center; align-items: center; z-index:9999;
+}
+
+#toolbar-window {
+    width: 500px; 
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
+}
+
+#toolbar-track {
+    display: flex; gap: 28px; 
+    transition: transform 0.4s ease-in-out;
+    padding-left: 14px;
+}
+
+#toolbar-track .tool-btn {
+    flex-shrink: 0;
+    width: 72px; height: 72px; border: 3px solid #000; border-radius: 8px;
+    background: #3a302d; display: flex; justify-content: center; align-items: center;
+    cursor: pointer; font-size: 16px; color: #fff; transition: all 0.2s; position: relative;
+}
+#toolbar-track .tool-btn img { width: 46px; height: 46px; pointer-events: none; }
+#toolbar-track .tool-btn:hover:not(.locked) { border-color: #6b4a42; background: #4a3a35; }
+#toolbar-track .tool-btn.active { border-color: #A62B1F; background: #552a22; box-shadow: 0 0 12px rgba(166, 43, 31, 0.6); }
+
+.page-btn {
+    width: 50px; height: 72px; display: flex; justify-content: center; align-items: center;
+    font-size: 28px; color: #A62B1F; cursor: pointer; margin: 0 10px;
+    transition: all 0.2s; user-select: none; opacity: 0.7; z-index: 15;
+}
+.page-btn:hover { opacity: 1; transform: scale(1.1); text-shadow: 0 0 10px #A62B1F; }
+
+/* ============================================================
+   右侧进入第一章 / 左侧返回工作室 箭头
+   ============================================================ */
+.right-enter-btn, .left-enter-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 60px; height: 60px; cursor: pointer; border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7); border: 2px solid #A62B1F;
+    box-shadow: 0 0 15px rgba(166, 43, 31, 0.6); transition: all 0.2s; z-index: 90;
+}
+
+.right-enter-btn { right: 60px; animation: floatRight 2s infinite alternate; }
+.right-enter-btn:hover { background: rgba(166, 43, 31, 0.3); transform: translateY(-50%) scale(1.1); }
+.right-enter-btn .arrow-line { position: absolute; top: 50%; left: 25%; width: 50%; height: 4px; background: #A62B1F; transform: translateY(-50%); }
+.right-enter-btn .arrow-head { position: absolute; top: 50%; right: 25%; width: 20px; height: 20px; border-top: 4px solid #A62B1F; border-right: 4px solid #A62B1F; transform: translateY(-50%) rotate(45deg); }
+@keyframes floatRight { 0% { transform: translateY(-50%) translateX(0); } 100% { transform: translateY(-50%) translateX(10px); } }
+
+.left-enter-btn { left: 60px; animation: floatLeft 2s infinite alternate; }
+.left-enter-btn:hover { background: rgba(166, 43, 31, 0.3); transform: translateY(-50%) scale(1.1); }
+.left-enter-btn .arrow-line { position: absolute; top: 50%; left: 25%; width: 50%; height: 4px; background: #A62B1F; transform: translateY(-50%); }
+.left-enter-btn .arrow-head { position: absolute; top: 50%; left: 25%; width: 20px; height: 20px; border-top: 4px solid #A62B1F; border-left: 4px solid #A62B1F; transform: translateY(-50%) rotate(-45deg); }
+@keyframes floatLeft { 0% { transform: translateY(-50%) translateX(0); } 100% { transform: translateY(-50%) translateX(-10px); } }
+
+/* ============================================================
+   第一章交互热区
+   ============================================================ */
+#c1-hotspot-calendar { left: 61%; top: 26%; width: 8%; height: 22%; z-index: 10; }
+#c1-hotspot-paper { left: 40%; top: 62%; width: 18%; height: 15%; z-index: 10; }
+#c1-hotspot-knife { left: 32%; top: 55%; width: 12%; height: 10%; z-index: 10; }
+
+.c1-line {
+    animation: none; 
+    filter: drop-shadow(0 0 3px rgba(255, 0, 0, 0.9)) 
+            drop-shadow(0 0 6px rgba(0, 255, 255, 0.7)) 
+            drop-shadow(0 0 15px rgba(255, 0, 0, 0.4));
+    stroke: #050005;
+}
+.c1-line1 { opacity: 0.9; }
+.c1-line2 { opacity: 1; }
+
+
+/* ============================================================
+   忆境专属样式（独立隔离区）
+   ============================================================ */
+#memory-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; 
+    z-index: 65;
+    display: none; opacity: 0; overflow: hidden;
+}
+
+#memory-face-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    background: #000; z-index: 2; opacity: 0;
+}
+
+#memory-face-img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+#memory-scene {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1; display: none; opacity: 0;
+}
+
+#memory-bg { 
+    width: 100%; 
+    height: calc(100% + 80px); 
+    object-fit: cover; 
+    position: absolute;
+    top: -80px; 
+    left: 0;
+}
+
+#memory-noise-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; opacity: 0.08; z-index: 3;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    animation: memoryGrain 0.8s steps(4) infinite;
+}
+
+@keyframes memoryGrain {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-2%, 2%); }
+    50% { transform: translate(2%, -1%); }
+    75% { transform: translate(-1%, -2%); }
+}
+
+#memory-blink-mask {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 10; pointer-events: none;
+}
+.blink-top, .blink-bottom {
+    position: absolute; left: 0; width: 100%; height: 0%; background: #000;
+    transition: height 1s ease-in-out;
+}
+.blink-top { top: 0; }
+.blink-bottom { bottom: 0; }
+
+#memory-interact-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 4;
+    overflow: hidden;
+}
+
+.memory-wood {
+    position: absolute; width: 80px; height: 130px;
+    background-image: url('assets/scene1/wood.png');
+    background-size: cover; background-position: center;
+    display: flex; justify-content: center; align-items: center;
+    transition: transform 0.5s cubic-bezier(0.5, -0.5, 0.5, 1.5), opacity 0.5s;
+    transform-origin: top center;
+    cursor: pointer;
+}
+.memory-wood span {
+    color: #3b2313; font-size: 28px; font-weight: bold; 
+    font-family: "KaiTi", "STKaiti", serif;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.3);
+    margin-top: 20px; writing-mode: vertical-rl; letter-spacing: 4px;
+}
+.memory-wood.falling {
+    transform: translateY(400px) rotate(30deg) !important;
+    opacity: 0;
+}
+
+.memory-red-line {
+    fill: none; stroke: #d12222; stroke-width: 4;
+    filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.8));
+    transition: all 0.2s;
+    cursor: pointer; pointer-events: stroke;
+}
+.memory-red-line:hover {
+    stroke: #ff4444; filter: drop-shadow(0 0 10px rgba(255, 0, 0, 1)); stroke-width: 6;
+}
+.memory-red-line.cut {
+    stroke-dasharray: 0 1000; opacity: 0.2; transition: stroke-dasharray 0.5s ease-out;
+}
+
+#memory-candle-flame {
+    position: absolute; 
+    bottom: 26%; 
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 30px; height: 40px;
+    background: radial-gradient(ellipse, #ffdd55 0%, #ff8800 40%, transparent 80%);
+    border-radius: 50% 50% 30% 30%;
+    opacity: 0; pointer-events: none;
+    animation: flicker 0.1s infinite alternate;
+}
+#memory-candle-flame.lit {
+    opacity: 1; box-shadow: 0 0 50px 20px rgba(255, 150, 0, 0.4);
+}
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+    100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+}
+
+#memory-shadow {
+    position: absolute; 
+    top: 5%; 
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 600px; 
+    height: 400px;
+    background-image: url('assets/scene1/statueshadow.png'); 
+    background-size: contain; 
+    background-repeat: no-repeat; 
+    background-position: center;
+    opacity: 0; 
+    transition: opacity 1s ease-in-out; 
+    pointer-events: none; 
+    z-index: 2; 
+}
+
+@keyframes swordGuide {
+    0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+.tool-btn[data-tool="sword"].guide-active {
+    animation: swordGuide 1.5s infinite;
+    border-color: #ffd700 !important;
+}
+
+#memory-error-flash {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(200, 0, 0, 0.6); opacity: 0; pointer-events: none; z-index: 90;
+}
+#memory-error-flash.flash { animation: errorFlash 0.5s ease-out; }
+@keyframes errorFlash {
+    0%, 100% { opacity: 0; }
+    20%, 60% { opacity: 1; }
+}
+
+/* ============================================================
+   第二章专属样式
+   ============================================================ */
+#ch2-hotspot-drawer { left: 3%; top: 55%; width: 10%; height: 25%; z-index: 10; }
+#ch2-hotspot-radio { left: 38%; top: 55%; width: 18%; height: 15%; z-index: 10; }
+#ch2-hotspot-bell { left: 45%; top: 15%; width: 10%; height: 20%; z-index: 10; }
+
+.ch2-note-paper {
+    width: 400px; height: 300px;
+    background: #f4e9cd;
+    border: 2px solid #d3c4a2;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.5), inset 0 0 40px rgba(180, 150, 100, 0.3);
+    transform: rotate(-2deg);
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 4px;
+}
+.ch2-note-paper p {
+    color: #2b1a0f;
+    font-size: 36px;
+    font-weight: bold;
+    font-family: "KaiTi", "STKaiti", serif;
+    letter-spacing: 4px;
+}
+
+/* ============================================================
+   第二章忆境解谜专属样式
+   ============================================================ */
+#ch2-bell-tooltip {
+    position: absolute; background: rgba(15, 10, 10, 0.95); border: 2px solid #A62B1F;
+    color: #fff; padding: 8px 18px; border-radius: 6px; font-size: 18px; font-weight: bold;
+    letter-spacing: 1px; pointer-events: none; opacity: 0;
+    z-index: 99999; 
+    box-shadow: 0 0 15px rgba(166, 43, 31, 0.5);
+    white-space: nowrap;
+}
+#ch2-bell-tooltip::after {
+    content: ""; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%) rotate(45deg);
+    width: 10px; height: 10px; background: #A62B1F;
+}
+
+.ch2-bell-hotspot {
+    position: absolute; cursor: pointer; z-index: 999;
+}
+
+#ch2-mem-error-flash {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(200, 0, 0, 0.5); opacity: 0; pointer-events: none; z-index: 8;
+}
+#ch2-mem-error-flash.flash { animation: ch2ErrorFlash 0.5s ease-out; }
+@keyframes ch2ErrorFlash {
+    0%, 100% { opacity: 0; }
+    20%, 60% { opacity: 1; }
+}
+/* ============================================================
+   新增：回忆演出专有样式 (完全隔离，不影响原有代码)
+   ============================================================ */
+.cine-layer-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; display: flex; justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 2s; pointer-events: none; z-index: 888;
+}
+.cine-bg-img {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 1;
+}
+.cine-text-overlay {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 80%; text-align: center; color: #d1d1d1; font-size: 28px; line-height: 2;
+    letter-spacing: 4px; font-family: 'KaiTi', serif;
+    text-shadow: 0 0 10px #000, 0 0 20px #000, 0 0 5px #000;
+    z-index: 10; opacity: 0; transition: opacity 1s; pointer-events: none;
+}
+/* 佛像红光特效层 */
+.cine-red-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center 45%, rgba(255,0,0,0.7) 0%, rgba(150,0,0,0.3) 40%, transparent 70%);
+    mix-blend-mode: screen; opacity: 0; transition: opacity 2.5s ease-in-out;
+    z-index: 2; pointer-events: none;
+}
